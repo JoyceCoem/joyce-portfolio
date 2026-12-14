@@ -1,33 +1,95 @@
 <section class="hero section">
   <div class="container hero__inner">
     <div class="hero__content">
-      <span class="term-label">whoami</span>
-      <h1>Hi, I'm Joyce Coem.</h1>
+      <span class="term-label">IT · security · engineering</span>
+      <h1>Technology that works <em>for people.</em></h1>
       <p class="hero__lede">
-        A final-year BSc Information Technology (Security &amp; Network Engineering) student,
-        passionate about cybersecurity, AI, and building secure technology solutions.
+        I’m Joyce Coem, an Information Technology professional with a foundation in software
+        development and a focus on Security &amp; Network Engineering. I bring a practical,
+        people-aware approach to solving technical problems across security, networking, cloud,
+        and software.
       </p>
       <div class="hero__actions">
-        <a routerLink="/cv" class="btn btn--solid">View CV</a>
-        <a href="/assets/Joyce_Coem_CV_Software.pdf" download class="btn">Download CV</a>
-        <a routerLink="/contact" class="btn">Contact Me</a>
+        <a routerLink="/projects" class="btn btn--solid">Explore my work</a>
+        <a routerLink="/contact" class="btn">Get in touch</a>
       </div>
+      <p class="hero__education">BSc Information Technology · Security &amp; Network Engineering</p>
     </div>
     <div class="hero__photo">
-      <!-- Use the uploaded profile image in src/assets/ -->
       <img src="/assets/profile-photo.png" alt="Joyce Coem" onerror="this.style.display='none'">
+      <span class="hero__photo-note">Curious by nature. Practical by design.</span>
     </div>
   </div>
 </section>
 
-<section class="section">
+<section class="section home-focus">
   <div class="container">
-    <span class="term-label">ls focus-areas/</span>
+    <div class="section-heading">
+      <div>
+        <span class="term-label">What I bring</span>
+        <h2>Grounded in IT. Curious about what’s next.</h2>
+      </div>
+      <p>My Higher Certificate in Software Development gave me a hands-on start; my BSc is deepening that foundation in systems, networks, and security.</p>
+    </div>
     <div class="grid grid--2">
-      <div class="card" *ngFor="let area of focusAreas">
+      <article class="card focus-card" *ngFor="let area of focusAreas">
+        <span class="focus-card__mark"></span>
         <h3>{{ area.label }}</h3>
         <p>{{ area.detail }}</p>
-      </div>
+      </article>
     </div>
+  </div>
+</section>
+
+<section class="section home-projects">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <span class="term-label">Selected work</span>
+        <h2>Projects with a purpose.</h2>
+      </div>
+      <a routerLink="/projects" class="text-link">View all projects <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="grid grid--3">
+      <a class="card project-card" *ngFor="let project of featuredProjects" [routerLink]="['/projects', project.slug]">
+        <span class="project-card__number">0{{ project.displayOrder }}</span>
+        <h3>{{ project.title }}</h3>
+        <p class="project-card__subtitle">{{ project.subtitle }}</p>
+        <div class="project-card__tags">
+          <span class="tag" *ngFor="let tech of techList(project.technologies)">{{ tech }}</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--dark home-achievements">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <span class="term-label">Selected recognition</span>
+        <h2>Good work, recognised.</h2>
+      </div>
+      <a routerLink="/achievements" class="text-link">All achievements <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="grid grid--3">
+      <article class="card home-achievement" *ngFor="let achievement of selectedAchievements">
+        <span class="home-achievement__category">{{ achievement.category }}</span>
+        <h3>{{ achievement.title }}</h3>
+        <p>{{ achievement.description }}</p>
+        <span class="home-achievement__date" *ngIf="achievement.dateLabel">{{ achievement.dateLabel }}</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--dark home-contact">
+  <div class="container home-contact__inner">
+    <div>
+      <span class="term-label">Let’s connect</span>
+      <h2>Looking for a thoughtful, hands-on IT teammate?</h2>
+      <p>I’m building toward a career in technical services and IT engineering. Let’s talk about how I can contribute.</p>
+    </div>
+    <a routerLink="/contact" class="btn btn--solid">Start a conversation <span aria-hidden="true">→</span></a>
   </div>
 </section>

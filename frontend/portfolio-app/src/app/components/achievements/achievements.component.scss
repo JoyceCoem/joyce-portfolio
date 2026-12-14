@@ -1,8 +1,22 @@
 .achievements__list {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  margin-top: 2rem;
+  margin-top: 3rem;
+  border-top: 1px solid var(--border);
+}
+.achievements__intro {
+  max-width: 56ch;
+  font-size: 1.05rem;
+}
+.achievement {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1.8rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.achievement__order {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--accent);
 }
 .achievement__header {
   display: flex;
@@ -10,9 +24,21 @@
   align-items: flex-start;
   gap: 1rem;
 }
+.achievement__header h3 { margin: 0; }
+.achievement > p:not(.achievement__date) {
+  margin: 0.75rem 0 0;
+  max-width: 70ch;
+}
 .achievement__date {
   font-family: var(--font-mono);
-  font-size: 0.8rem;
-  color: var(--text-tertiary);
-  margin: 0;
+  font-size: 0.72rem;
+  color: var(--olive);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0.8rem 0 0;
+}
+
+@media (max-width: 560px) {
+  .achievement { grid-template-columns: 34px minmax(0, 1fr); gap: 0.6rem; }
+  .achievement__header { flex-direction: column; }
 }

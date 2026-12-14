@@ -1,13 +1,33 @@
 .research {
-  max-width: 760px;
+  max-width: 850px;
 }
+.research h1 em { color: var(--accent); }
+.research__intro { max-width: 58ch; margin-bottom: 3rem; }
 .research__item {
-  padding-bottom: 3rem;
-  margin-bottom: 3rem;
+  padding: 2.5rem 0;
   border-bottom: 1px solid var(--border);
 }
 .research__item:last-child {
   border-bottom: none;
+}
+.research__item h2 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); }
+.research__item h3 {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--olive);
+  margin-top: 1.7rem;
+}
+.research__number {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--olive);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 1.2rem;
 }
 .research__context {
   color: var(--text-secondary);
@@ -15,6 +35,6 @@
 }
 .research__supervisor {
   font-family: var(--font-mono);
-  font-size: 0.85rem;
-  color: var(--accent);
+  font-size: 0.75rem;
+  color: var(--olive);
 }

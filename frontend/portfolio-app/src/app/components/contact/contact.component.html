@@ -1,22 +1,24 @@
 <section class="section">
   <div class="container contact">
-    <span class="term-label">mail -s "hello" joyce</span>
-    <h1>Contact</h1>
+    <span class="term-label">Start a conversation</span>
+    <h1>Let’s talk <em>technology.</em></h1>
+    <p class="contact__intro">I’m interested in opportunities across technical services and IT engineering, and in meeting people working on thoughtful technology. Send me a note or connect through one of these channels.</p>
 
     <div class="contact__channels">
-      <a href="https://www.linkedin.com/in/joyce-coem-4a6680242/" target="_blank" rel="noopener" class="btn">LinkedIn</a>
-      <a href="https://github.com/JoyceCoem" target="_blank" rel="noopener" class="btn">GitHub</a>
-      <a href="https://medium.com/@joycecoem05" target="_blank" rel="noopener" class="btn">Medium</a>
-      <a href="mailto:joycecoem05@gmail.com" class="btn">joycecoem05&#64;gmail.com</a>
+      <a href="mailto:joycecoem05@gmail.com" class="contact__channel"><span>Email</span><strong>joycecoem05&#64;gmail.com</strong><span aria-hidden="true">↗</span></a>
+      <a href="https://www.linkedin.com/in/joyce-coem-4a6680242/" target="_blank" rel="noopener" class="contact__channel"><span>LinkedIn</span><strong>Connect professionally</strong><span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/JoyceCoem" target="_blank" rel="noopener" class="contact__channel"><span>GitHub</span><strong>Browse selected code</strong><span aria-hidden="true">↗</span></a>
     </div>
 
     <form [formGroup]="form" (ngSubmit)="submit()" class="contact__form" *ngIf="!submitted">
-      <label for="name">Name</label>
-      <input id="name" type="text" formControlName="name">
-
-      <label for="email">Email</label>
-      <input id="email" type="email" formControlName="email">
-
+      <div class="contact__form-heading">
+        <span class="term-label">Or write a message</span>
+        <h2>What would you like to discuss?</h2>
+      </div>
+      <label for="name">Your name</label>
+      <input id="name" type="text" formControlName="name" autocomplete="name">
+      <label for="email">Email address</label>
+      <input id="email" type="email" formControlName="email" autocomplete="email">
       <label for="message">Message</label>
       <textarea id="message" rows="5" formControlName="message"></textarea>
 
@@ -28,7 +30,7 @@
     </form>
 
     <p class="contact__success" *ngIf="submitted">
-      Thanks for reaching out — I'll get back to you soon. In the meantime, feel free to connect on LinkedIn too.
+      Thanks for reaching out. I'll get back to you soon. In the meantime, feel free to connect on LinkedIn too.
     </p>
   </div>
 </section>

@@ -1,21 +1,22 @@
 import { Project, Achievement, ResearchProject, Certification } from '../../shared/models';
 
 /**
- * Local fallback data — mirrors database/seed.sql exactly.
+ * Local fallback data mirrors database/seed.sql exactly.
  * Used when the ASP.NET Core API is unavailable (e.g. previewing
  * the frontend alone before the backend/SQL Server is running).
  */
 
 export const FALLBACK_PROJECTS: Project[] = [
   {
-    id: 1, slug: 'phishing-simulation', title: 'Phishing Simulation',
+    id: 1, slug: 'phishing-simulation', title: 'Phishing Awareness Simulator',
     subtitle: 'Companion platform to final-year research',
     problem: 'Phishing remains one of the most effective attack vectors because it exploits human behaviour rather than technical vulnerabilities. Most awareness training is theoretical, so few people experience what a realistic phishing attempt actually looks like until it is too late.',
     solution: 'A web-based phishing simulation platform, built as a team, designed to safely expose users to realistic phishing scenarios and measure awareness in a controlled environment.',
     architecture: 'Stack finalised soon - update pending once the team confirms the build.',
     myRole: 'Led research and design of the phishing scenarios themselves - crafting realistic attack pretexts and identifying the psychological and technical patterns that make phishing effective.',
     technologies: 'Team project, Design-Based Research',
-    outcome: 'Ongoing - part of final-year research project.',
+    demoUrl: 'https://phishing-awareness-simul-a0c9e.web.app',
+    outcome: 'A practical awareness experience developed alongside final-year research.',
     lessonsLearned: 'Designing the attack scenarios required thinking like an attacker first: understanding urgency, authority, and trust cues before designing content that meaningfully tests them.',
     displayOrder: 1
   },
@@ -32,15 +33,16 @@ export const FALLBACK_PROJECTS: Project[] = [
     displayOrder: 2
   },
   {
-    id: 3, slug: 'ai-mental-health-companion', title: 'AI Mental Health Companion',
-    subtitle: 'TCS Sustainathon - Results Pending',
+    id: 3, slug: 'pulseiq', title: 'PulseIQ',
+    subtitle: 'TCS Sustainathon 2026 - Top 10',
     problem: 'Mental health support is often reactive rather than proactive - people frequently do not recognise warning signs until a crisis point, especially where access to professional care is limited.',
-    solution: 'An AI-powered mental health companion combining a predictive system with a conversational chatbot, designed to support users continuously while flagging concerning patterns early.',
+    solution: 'A mental health companion combining predictive insights with conversational support, designed to help users reflect on their wellbeing and recognise concerning patterns early.',
     architecture: 'To be finalised.',
-    myRole: 'Worked on the predictive model and AI logic - interpreting user input patterns to inform the system\'s supportive responses.',
-    technologies: 'AI/ML, chatbot logic',
-    outcome: 'Results pending - ongoing TCS Sustainathon submission.',
+    myRole: 'Worked on predictive modelling and response logic, interpreting user input patterns to inform supportive responses.',
+    technologies: 'Predictive modelling, conversational interface',
+    outcome: 'Recognised among the Top 10 at the TCS Sustainathon 2026.',
     lessonsLearned: 'Balancing predictive accuracy with sensitivity when working with mental health data responsibly.',
+    demoUrl: 'https://pulse-mental.vercel.app',
     displayOrder: 3
   },
   {
@@ -62,10 +64,10 @@ export const FALLBACK_PROJECTS: Project[] = [
     problem: 'Mozambique\'s health system faces fragmented patient data across multiple systems (SIS-H, SIS-MA, Upscalo), doctors lacking full patient history at the point of care, and a severe health worker shortage (fewer than 1 doctor per 10,000 people).',
     solution: 'A centralised health platform built around a unique Central Patient ID linking records across every facility. Combines data integration, a mobile/web digital platform, and a USSD system for areas without internet, so a rural nurse can retrieve results like HIV status by dialing a USSD code on a basic phone.',
     architecture: 'Central Patient ID; mobile & web app for urban facilities; USSD gateway with mesh-network syncing for rural clinics; satellite internet for remote clinics.',
-    myRole: 'Designed the AI/ML components: smart triage recommendations, predictive stock and supply alerts, maternal and child health reminders, and patient risk analytics.',
-    technologies: 'Python (AI/ML), mobile & web app, USSD gateway integration',
+    myRole: 'Designed decision-support features including triage recommendations, predictive stock and supply alerts, maternal and child health reminders, and patient risk analytics.',
+    technologies: 'Python, mobile & web app, USSD gateway integration',
     outcome: '2nd Place - AMECCTECH Hackathon.',
-    lessonsLearned: 'Designing AI systems for equity - ensuring the smart features still worked for low-connectivity, low-literacy, and non-smartphone users.',
+    lessonsLearned: 'Designing for equity, ensuring the decision-support features worked for low-connectivity, low-literacy, and non-smartphone users.',
     displayOrder: 5
   },
   {
@@ -110,14 +112,17 @@ export const FALLBACK_PROJECTS: Project[] = [
 ];
 
 export const FALLBACK_ACHIEVEMENTS: Achievement[] = [
-  { id: 1, title: '2nd Place - AMECCTECH Hackathon', description: 'Health Connect Mozambique - an AI-integrated health platform for fragmented healthcare systems.', category: 'Hackathon', displayOrder: 1 },
-  { id: 2, title: 'Top 10 - TCS Sustainathon', description: 'NutriTech - Farm2School and malnutrition tracking. Served as Team Lead.', category: 'Hackathon', displayOrder: 2 },
-  { id: 3, title: 'TCS Sustainathon (ongoing)', description: 'AI Mental Health Companion - Predictive Model / AI Logic.', category: 'Hackathon', displayOrder: 3 },
-  { id: 4, title: 'SRC Representative', description: 'Employability & Academics Member, Eduvos SRC.', category: 'Leadership', dateLabel: 'Dec 2024 - Present', displayOrder: 4 },
-  { id: 5, title: 'Korbistat Job Shadow', description: 'Shadowed professionals across Agile delivery, DevOps, QA, Mapping, Innovation, and Content Quality teams.', category: 'Experience', dateLabel: '1-2 July 2026', displayOrder: 5 },
-  { id: 6, title: 'YES Summit', description: 'Conference attendee.', category: 'Conference', displayOrder: 6 },
-  { id: 7, title: 'Microsoft Cloud & AI Frontier Week', description: 'Transform Data Silos into AI Fuel: Build an End-to-End Data Foundation.', category: 'Conference', displayOrder: 7 },
-  { id: 8, title: 'Humanity Workshop: Navigating Career Challenges Beyond University', description: 'Hosted and prepared as SRC Representative - a panel-style workshop connecting students with professionals on career awareness, job-market advice, networking, and community building beyond graduation.', category: 'Workshop', displayOrder: 8 }
+  { id: 1, title: '2nd Place - AMECCTECH Hackathon', description: 'Health Connect Mozambique, a digital health platform for fragmented healthcare systems.', category: 'Competition', displayOrder: 1 },
+  { id: 2, title: 'Top 10 - TCS Sustainathon 2025', description: 'NutriTech - Farm2School and malnutrition tracking. Served as Team Lead.', category: 'Innovation', dateLabel: '2025', displayOrder: 2 },
+  { id: 3, title: 'Top 10 - TCS Sustainathon 2026', description: 'PulseIQ, a mental health companion combining predictive modelling and conversational support.', category: 'Innovation', dateLabel: '2026', displayOrder: 3 },
+  { id: 4, title: '4th Place - Hackathon', description: 'Recognised with a fourth-place finish in a hackathon competition.', category: 'Competition', displayOrder: 4 },
+  { id: 5, title: 'Korbistat Job Shadow', description: 'Shadowed professionals across Agile delivery, DevOps, QA, Mapping, Innovation, and Content Quality teams.', category: 'Professional exposure', dateLabel: 'July 2026', displayOrder: 5 },
+  { id: 6, title: 'Certificate of Achievement', description: 'Recognised with a Certificate of Achievement.', category: 'Recognition', displayOrder: 6 },
+  { id: 7, title: 'Academic Distinctions', description: 'Academic recognition for performance in Information Technology studies.', category: 'Academic', displayOrder: 7 },
+  { id: 8, title: 'SRC Representative', description: 'Employability & Academics Member, Eduvos SRC.', category: 'Leadership', dateLabel: 'Dec 2024 - Present', displayOrder: 8 },
+  { id: 9, title: 'YES Summit', description: 'Conference attendee.', category: 'Conference', displayOrder: 9 },
+  { id: 10, title: 'Microsoft Cloud Frontier Week: Data Foundations', description: 'Preparing data foundations for modern cloud services.', category: 'Conference', displayOrder: 10 },
+  { id: 11, title: 'Humanity Workshop: Navigating Career Challenges Beyond University', description: 'Hosted and prepared as SRC Representative - a panel-style workshop connecting students with professionals on career awareness, job-market advice, networking, and community building beyond graduation.', category: 'Workshop', displayOrder: 11 }
 ];
 
 export const FALLBACK_RESEARCH: ResearchProject[] = [
@@ -125,7 +130,7 @@ export const FALLBACK_RESEARCH: ResearchProject[] = [
     id: 1, slug: 'phishing-digital-era', title: 'Phishing in the Digital Era: Awareness and Attack Simulation',
     context: 'Final-Year Group Research Project (Group 2) - ITDMA3-22, BSc IT: Security & Network Engineering, Eduvos. Team: Joyce Koloando Coem, Nuhaa Dollie, Ethan Bright, Nikhil Patel.',
     supervisor: 'Wingsoflord Ngilazi',
-    abstract: 'Phishing remains one of the most damaging cyber threats because it targets human behaviour rather than technical weaknesses. Standard awareness training struggles to create lasting change, with user vigilance typically decaying within four to six months, especially as AI-generated phishing becomes more convincing. This research uses Design-Based Research (DBR) to design, build, and iteratively improve a localised phishing simulator that gives users hands-on, experiential practice.',
+    abstract: 'Phishing remains one of the most damaging cyber threats because it targets human behaviour rather than technical weaknesses. Standard awareness training struggles to create lasting change, with user vigilance typically decaying within four to six months as phishing messages become more convincing. This research uses Design-Based Research (DBR) to design, build, and iteratively improve a localised phishing simulator that gives users hands-on, experiential practice.',
     objectives: '1. Design a simulation framework that replicates modern phishing techniques for realistic awareness training. 2. Develop a working prototype that simulates phishing attacks and records how users respond. 3. Evaluate whether the simulation measurably improves users\' ability to identify and avoid phishing over time.',
     methodology: 'Pragmatist, Design-Based Research (DBR) approach - iterative build, test, and refine cycles with real users, combining behavioural data with qualitative feedback, analysed through mixed methods.',
     technologies: 'Design-Based Research, mixed-methods analysis',

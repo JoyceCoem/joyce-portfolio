@@ -4,16 +4,16 @@ GO
 -- ================= PROJECTS =================
 INSERT INTO dbo.Projects (Slug, Title, Subtitle, Problem, Solution, Architecture, MyRole, Technologies, Outcome, LessonsLearned, GitHubUrl, DemoUrl, DisplayOrder)
 VALUES
-('phishing-simulation', 'Phishing Simulation',
+('phishing-simulation', 'Phishing Awareness Simulator',
  'Companion platform to final-year research',
  'Phishing remains one of the most effective attack vectors because it exploits human behaviour rather than technical vulnerabilities. Most awareness training is theoretical, so few people experience what a realistic phishing attempt actually looks like until it is too late.',
  'A web-based phishing simulation platform, built as a team, designed to safely expose users to realistic phishing scenarios and measure awareness in a controlled environment.',
  'Stack finalised soon - update pending once the team confirms the build.',
  'Led research and design of the phishing scenarios themselves - crafting realistic attack pretexts and identifying the psychological and technical patterns that make phishing effective.',
  'Team project, Design-Based Research',
- 'Ongoing - part of final-year research project.',
+ 'A practical awareness experience developed alongside final-year research.',
  'Designing the attack scenarios required thinking like an attacker first: understanding urgency, authority, and trust cues before designing content that meaningfully tests them.',
- NULL, NULL, 1),
+ NULL, 'https://phishing-awareness-simul-a0c9e.web.app', 1),
 
 ('nutritech', 'NutriTech',
  'TCS Sustainathon - Top 10 Finish',
@@ -26,16 +26,16 @@ VALUES
  'The technical build was only half the challenge - pitching to judges taught me that a great solution means nothing if you cannot communicate the why clearly under time pressure.',
  NULL, NULL, 2),
 
-('ai-mental-health-companion', 'AI Mental Health Companion',
- 'TCS Sustainathon - Results Pending',
+('pulseiq', 'PulseIQ',
+ 'TCS Sustainathon 2026 - Top 10',
  'Mental health support is often reactive rather than proactive - people frequently do not recognise warning signs until a crisis point, especially where access to professional care is limited.',
- 'An AI-powered mental health companion combining a predictive system with a conversational chatbot, designed to support users continuously while flagging concerning patterns early.',
+ 'A mental health companion combining predictive insights with conversational support, designed to help users reflect on their wellbeing and recognise concerning patterns early.',
  'To be finalised.',
- 'Worked on the predictive model and AI logic - interpreting user input patterns to inform the system''s supportive responses.',
- 'AI/ML, chatbot logic',
- 'Results pending - ongoing TCS Sustainathon submission.',
+ 'Worked on predictive modelling and response logic, interpreting user input patterns to inform supportive responses.',
+ 'Predictive modelling, conversational interface',
+ 'Recognised among the Top 10 at the TCS Sustainathon 2026.',
  'Balancing predictive accuracy with sensitivity when working with mental health data responsibly.',
- NULL, NULL, 3),
+ NULL, 'https://pulse-mental.vercel.app', 3),
 
 ('prashad-cafe', 'Prashad Cafe Website',
  'Freelance Client Project - Full Redesign',
@@ -53,10 +53,10 @@ VALUES
  'Mozambique''s health system faces fragmented patient data across multiple systems (SIS-H, SIS-MA, Upscalo), doctors lacking full patient history at the point of care, and a severe health worker shortage (fewer than 1 doctor per 10,000 people).',
  'A centralised health platform built around a unique Central Patient ID linking records across every facility. Combines data integration, a mobile/web digital platform, and a USSD system for areas without internet, so a rural nurse can retrieve results like HIV status by dialing a USSD code on a basic phone.',
  'Central Patient ID; mobile & web app for urban facilities; USSD gateway with mesh-network syncing for rural clinics; satellite internet for remote clinics.',
- 'Designed the AI/ML components: smart triage recommendations, predictive stock and supply alerts, maternal and child health reminders, and patient risk analytics.',
- 'Python (AI/ML), mobile & web app, USSD gateway integration',
+ 'Designed decision-support features including triage recommendations, predictive stock and supply alerts, maternal and child health reminders, and patient risk analytics.',
+ 'Python, mobile & web app, USSD gateway integration',
  '2nd Place - AMECCTECH Hackathon.',
- 'Designing AI systems for equity - ensuring the smart features still worked for low-connectivity, low-literacy, and non-smartphone users.',
+ 'Designing for equity, ensuring the decision-support features worked for low-connectivity, low-literacy, and non-smartphone users.',
  NULL, NULL, 5),
 
 ('cisco-packet-tracer-enterprise-network', 'Cisco Packet Tracer - Enterprise Network',
@@ -96,14 +96,17 @@ GO
 -- ================= ACHIEVEMENTS =================
 INSERT INTO dbo.Achievements (Title, Description, Category, DateLabel, DisplayOrder)
 VALUES
-('2nd Place - AMECCTECH Hackathon', 'Health Connect Mozambique - an AI-integrated health platform for fragmented healthcare systems.', 'Hackathon', NULL, 1),
-('Top 10 - TCS Sustainathon', 'NutriTech - Farm2School and malnutrition tracking. Served as Team Lead.', 'Hackathon', NULL, 2),
-('TCS Sustainathon (ongoing)', 'AI Mental Health Companion - Predictive Model / AI Logic.', 'Hackathon', NULL, 3),
-('SRC Representative', 'Employability & Academics Member, Eduvos SRC.', 'Leadership', 'Dec 2024 - Present', 4),
-('Korbistat Job Shadow', 'Shadowed professionals across Agile delivery, DevOps, QA, Mapping, Innovation, and Content Quality teams.', 'Experience', '1-2 July 2026', 5),
-('YES Summit', 'Conference attendee.', 'Conference', NULL, 6),
-('Microsoft Cloud & AI Frontier Week', 'Transform Data Silos into AI Fuel: Build an End-to-End Data Foundation.', 'Conference', NULL, 7),
-('Humanity Workshop: Navigating Career Challenges Beyond University', 'Hosted and prepared as SRC Representative - a panel-style workshop connecting students with professionals on career awareness, job-market advice, networking, and community building beyond graduation.', 'Workshop', NULL, 8);
+('2nd Place - AMECCTECH Hackathon', 'Health Connect Mozambique, a digital health platform for fragmented healthcare systems.', 'Competition', NULL, 1),
+('Top 10 - TCS Sustainathon 2025', 'NutriTech - Farm2School and malnutrition tracking. Served as Team Lead.', 'Innovation', '2025', 2),
+('Top 10 - TCS Sustainathon 2026', 'PulseIQ, a mental health companion combining predictive modelling and conversational support.', 'Innovation', '2026', 3),
+('4th Place - Hackathon', 'Recognised with a fourth-place finish in a hackathon competition.', 'Competition', NULL, 4),
+('Korbistat Job Shadow', 'Shadowed professionals across Agile delivery, DevOps, QA, Mapping, Innovation, and Content Quality teams.', 'Professional exposure', 'July 2026', 5),
+('Certificate of Achievement', 'Recognised with a Certificate of Achievement.', 'Recognition', NULL, 6),
+('Academic Distinctions', 'Academic recognition for performance in Information Technology studies.', 'Academic', NULL, 7),
+('SRC Representative', 'Employability & Academics Member, Eduvos SRC.', 'Leadership', 'Dec 2024 - Present', 8),
+('YES Summit', 'Conference attendee.', 'Conference', NULL, 9),
+('Microsoft Cloud Frontier Week: Data Foundations', 'Preparing data foundations for modern cloud services.', 'Conference', NULL, 10),
+('Humanity Workshop: Navigating Career Challenges Beyond University', 'Hosted and prepared as SRC Representative - a panel-style workshop connecting students with professionals on career awareness, job-market advice, networking, and community building beyond graduation.', 'Workshop', NULL, 11);
 GO
 
 -- ================= RESEARCH =================
@@ -112,7 +115,7 @@ VALUES
 ('phishing-digital-era', 'Phishing in the Digital Era: Awareness and Attack Simulation',
  'Final-Year Group Research Project (Group 2) - ITDMA3-22, BSc IT: Security & Network Engineering, Eduvos. Team: Joyce Koloando Coem, Nuhaa Dollie, Ethan Bright, Nikhil Patel.',
  'Wingsoflord Ngilazi',
- 'Phishing remains one of the most damaging cyber threats because it targets human behaviour rather than technical weaknesses. Standard awareness training struggles to create lasting change, with user vigilance typically decaying within four to six months, especially as AI-generated phishing becomes more convincing. This research uses Design-Based Research (DBR) to design, build, and iteratively improve a localised phishing simulator that gives users hands-on, experiential practice.',
+ 'Phishing remains one of the most damaging cyber threats because it targets human behaviour rather than technical weaknesses. Standard awareness training struggles to create lasting change, with user vigilance typically decaying within four to six months as phishing messages become more convincing. This research uses Design-Based Research (DBR) to design, build, and iteratively improve a localised phishing simulator that gives users hands-on, experiential practice.',
  '1. Design a simulation framework that replicates modern phishing techniques for realistic awareness training. 2. Develop a working prototype that simulates phishing attacks and records how users respond. 3. Evaluate whether the simulation measurably improves users'' ability to identify and avoid phishing over time.',
  'Pragmatist, Design-Based Research (DBR) approach - iterative build, test, and refine cycles with real users, combining behavioural data with qualitative feedback, analysed through mixed methods.',
  'Design-Based Research, mixed-methods analysis',

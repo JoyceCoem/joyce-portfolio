@@ -1,10 +1,12 @@
 <section class="section">
-  <div class="container">
-    <span class="term-label">ls -la certifications/</span>
-    <h1>Certifications</h1>
+  <div class="container certifications">
+    <span class="term-label">Courses &amp; credentials</span>
+    <h1>Learning, <em>documented.</em></h1>
+    <p class="certifications__intro">Selected certificates and learning milestones that complement my formal studies and project work.</p>
 
     <div class="grid grid--2">
       <div class="card cert" *ngFor="let c of certifications">
+        <span class="cert__mark" aria-hidden="true">✳</span>
         <h3>{{ c.title }}</h3>
         <p class="cert__issuer">{{ c.issuer }}</p>
         <span class="tag" *ngIf="c.inProgress">In Progress</span>

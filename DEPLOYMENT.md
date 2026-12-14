@@ -1,12 +1,12 @@
-# Deploying Joyce's Portfolio — Free Azure Stack
+# Deploying Joyce's Portfolio | Free Azure Stack
 
 Everything below fits Azure's free tiers: Azure Static Web Apps (frontend),
 Azure App Service F1 (backend), Azure SQL Database free offer (database).
 
-Sign up for **Azure for Students** first if you haven't (azure.microsoft.com/free/students)
-— no credit card required, and it gives you $100 credit on top of these free tiers.
+Sign up for **Azure for Students** first if you haven't (azure.microsoft.com/free/students).
+No credit card is required, and it includes $100 credit on top of these free tiers.
 
-## 1. Database — Azure SQL Database (free tier)
+## 1. Database: Azure SQL Database (free tier)
 
 1. In the Azure Portal, search **Azure SQL** → **Create** → **SQL Database**.
 2. Create a new SQL Server (choose a username/password, note them down).
@@ -19,7 +19,7 @@ Sign up for **Azure for Students** first if you haven't (azure.microsoft.com/fre
 5. Connect via SSMS or Azure Data Studio using the connection string shown in
    the portal, then run `database/schema.sql` followed by `database/seed.sql`.
 
-## 2. Backend — Azure App Service (F1 free tier)
+## 2. Backend: Azure App Service (F1 free tier)
 
 1. Update `backend/Portfolio.Api/appsettings.json` with your Azure SQL
    connection string (found in the portal under **Connection strings** →
@@ -42,9 +42,9 @@ Sign up for **Azure for Students** first if you haven't (azure.microsoft.com/fre
    App URL from step 3 below (you'll get that URL first, then circle back).
 
 Note: F1 apps sleep after ~20 minutes of inactivity and take a few seconds to
-wake up on the next request — totally fine for a portfolio site.
+wake up on the next request, which is fine for a portfolio site.
 
-## 3. Frontend — Azure Static Web Apps (free tier)
+## 3. Frontend: Azure Static Web Apps (free tier)
 
 Easiest path: push this repo to GitHub, then connect it in the portal for
 automatic CI/CD.
@@ -62,11 +62,23 @@ automatic CI/CD.
    `frontend/portfolio-app/src/app/core/services/portfolio.service.ts` to your
    deployed backend's URL (e.g. `https://joyce-portfolio-api.azurewebsites.net/api`).
 
+### Alternative: deploy the frontend to Vercel
+
+The Angular app includes `frontend/portfolio-app/vercel.json` for the build output
+and SPA route rewrites.
+
+1. Import the GitHub repository into Vercel.
+2. Set the project **Root Directory** to `frontend/portfolio-app`.
+3. Use `npm run build` as the build command and `dist/portfolio-app` as the output
+   directory (these are also defined in `vercel.json`).
+4. Update `API_BASE` to the separately hosted API URL and set the API's
+   `Cors:AllowedOrigin` to the Vercel deployment URL.
+
 ## 4. Wire CORS together
 
 Once both are deployed:
 - Backend `appsettings.json` (or App Service Configuration) →
-  `Cors:AllowedOrigin` = your Static Web Apps URL
+  `Cors:AllowedOrigin` = your Static Web Apps or Vercel URL
 - Frontend `portfolio.service.ts` → `API_BASE` = your App Service URL + `/api`
 
 Redeploy both after this change.
@@ -75,12 +87,12 @@ Redeploy both after this change.
 
 When you're ready for a real domain (e.g. joycecoem.com), both Static Web Apps
 and App Service support free custom domain mapping + free managed SSL
-certificates — no extra cost beyond buying the domain itself.
+certificates, with no extra cost beyond buying the domain itself.
 
 ## Cost check
 
 All three services above are free-tier by design. The only way to incur
 charges is manually switching a resource to a paid tier, or exceeding the free
-database's monthly compute (100,000 vCore-seconds — generous for a portfolio
+database's monthly compute (100,000 vCore-seconds, generous for a portfolio
 site's traffic). Set a spending alert in **Cost Management + Billing** just as
 a safety net.

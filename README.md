@@ -1,4 +1,4 @@
-# Joyce Coem — Portfolio Site
+# Joyce Coem | Portfolio Site
 
 Full-stack portfolio: **Angular** frontend, **ASP.NET Core** Web API backend, **SQL Server** database.
 
@@ -16,7 +16,7 @@ joyce-portfolio/
 
 ## 1. Database setup
 
-Requires SQL Server (LocalDB is fine for local dev — ships with Visual Studio).
+Requires SQL Server (LocalDB is fine for local development and ships with Visual Studio).
 
 ```bash
 sqlcmd -S "(localdb)\mssqllocaldb" -i database/schema.sql
@@ -56,7 +56,7 @@ Visit `http://localhost:4200`.
 
 If `ng` isn't recognised, install the Angular CLI globally first: `npm install -g @angular/cli`.
 
-**Note:** the frontend works even without the backend running — `PortfolioService`
+**Note:** the frontend works even without the backend running. `PortfolioService`
 (`src/app/core/services/portfolio.service.ts`) falls back to local seed data
 (`portfolio-data.ts`) if the API call fails, so you can preview the site instantly.
 
@@ -64,24 +64,25 @@ If `ng` isn't recognised, install the Angular CLI globally first: `npm install -
 
 Drop these into `frontend/portfolio-app/src/assets/`:
 
-- `profile-photo.jpg` — your professional photo (used on the Home page)
-- `Joyce_Coem_CV_Software.pdf` — the CV PDF for the View/Download buttons
+- `profile-photo.png`: your professional photo (used on the Home page)
+- The CV page currently presents the online profile; PDF download links are not shown.
 
 ## 5. Things still worth finishing
 
-- **Phishing Simulation / AI Mental Health Companion**: tech stack fields are placeholders —
-  update `database/seed.sql` (and `portfolio-data.ts` for the fallback) once finalised.
-- **Easy-config** and **LibraryManagement** repos: not yet added as project entries — add if
+- **Phishing Awareness Simulator / PulseIQ**: architecture and technology details are
+  placeholders. Update `database/seed.sql` (and `portfolio-data.ts` for the fallback)
+  once finalised.
+- **Easy-config** and **LibraryManagement** repos: not yet added as project entries. Add if
   you want them included.
-- **CV PDF**: only the "Graduate Software Engineer" version has a View/Download button wired
-  up by default; swap the file or add a second button for the "Technical Support" version.
 - Consider adding real screenshots for each project (referenced nowhere yet, but the design
   has room in `project-detail.component.html` if you want to extend it).
 
 ## Deployment notes
 
-- **Frontend**: `ng build` outputs to `dist/portfolio-app` — deployable to any static host
+- **Frontend**: `ng build` outputs to `dist/portfolio-app`, deployable to any static host
   (Azure Static Web Apps, Netlify, GitHub Pages with a redirect rule for Angular routing).
-- **Backend**: standard ASP.NET Core deployment — Azure App Service is a natural fit given
+- **Vercel frontend**: set the project root to `frontend/portfolio-app`; the included
+  `vercel.json` builds the Angular app and rewrites client-side routes to `index.html`.
+- **Backend**: standard ASP.NET Core deployment. Azure App Service is a natural fit given
   your existing Azure exposure.
 - **CORS**: update `Cors:AllowedOrigin` in `appsettings.json` to your deployed frontend URL.

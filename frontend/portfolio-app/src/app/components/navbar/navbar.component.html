@@ -1,10 +1,11 @@
-<nav class="navbar">
+<nav class="navbar" aria-label="Main navigation">
   <div class="container navbar__inner">
     <a routerLink="/" class="navbar__brand" (click)="close()">
-      <span class="navbar__prompt">joyce&#64;security:~$</span>
+      <span class="navbar__monogram">JC</span>
+      <span class="navbar__name">Joyce Coem<span>IT · Security · Engineering</span></span>
     </a>
 
-    <button class="navbar__toggle" (click)="toggle()" aria-label="Toggle navigation menu">
+    <button class="navbar__toggle" (click)="toggle()" [attr.aria-expanded]="isOpen" aria-label="Toggle navigation menu">
       <span></span><span></span><span></span>
     </button>
 

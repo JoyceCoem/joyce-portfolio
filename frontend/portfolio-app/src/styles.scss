@@ -1,31 +1,25 @@
-/* ============================================================
-   Joyce Coem — Portfolio Design Tokens
-   Palette: near-black blue-slate base, teal accent, muted amber
-   for rare emphasis. Display: Space Grotesk. Body: Inter.
-   Utility/terminal accents: JetBrains Mono — a direct nod to
-   the CLI tools (curl, dig, traceroute) that are part of her
-   actual toolkit, not decoration for its own sake.
-   ============================================================ */
-
 :root {
-  --bg: #0B0F14;
-  --surface: #121822;
-  --surface-alt: #171F2B;
-  --border: #1F2A38;
-  --text-primary: #E8EDF2;
-  --text-secondary: #8B98A5;
-  --text-tertiary: #5C6B7A;
-  --accent: #2DD4BF;
-  --accent-dim: #1A8F82;
-  --accent-soft: rgba(45, 212, 191, 0.12);
-  --amber: #E0A458;
+  --bg: #f5f1e8;
+  --surface: #fffdf8;
+  --surface-alt: #ede8dc;
+  --border: #d9d1c2;
+  --text-primary: #292b28;
+  --text-secondary: #66675f;
+  --text-tertiary: #858579;
+  --accent: #936c3d;
+  --accent-dim: #76552f;
+  --accent-soft: rgba(147, 108, 61, 0.1);
+  --olive: #65704f;
+  --amber: #a45b3f;
+  --dark: #292d29;
+  --dark-surface: #343a34;
 
-  --font-display: 'Space Grotesk', sans-serif;
-  --font-body: 'Inter', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'DM Mono', monospace;
 
-  --radius: 6px;
-  --max-width: 1080px;
+  --radius: 2px;
+  --max-width: 1120px;
 }
 
 * { box-sizing: border-box; }
@@ -36,131 +30,154 @@ html, body {
   background: var(--bg);
   color: var(--text-primary);
   font-family: var(--font-body);
-  line-height: 1.6;
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   scroll-behavior: smooth;
 }
 
 h1, h2, h3, h4 {
+  color: var(--text-primary);
   font-family: var(--font-display);
-  font-weight: 600;
-  line-height: 1.2;
-  margin: 0 0 0.5em;
-  letter-spacing: -0.01em;
+  font-weight: 500;
+  line-height: 1.15;
+  margin: 0 0 0.55em;
+  letter-spacing: -0.025em;
 }
 
-h1 { font-size: clamp(2rem, 5vw, 3.2rem); }
-h2 { font-size: clamp(1.5rem, 3.5vw, 2.2rem); }
-h3 { font-size: 1.3rem; }
+h1 { font-size: clamp(2.6rem, 7vw, 5.2rem); }
+h2 { font-size: clamp(1.9rem, 4vw, 3rem); }
+h3 { font-size: 1.4rem; }
 
-p { margin: 0 0 1em; color: var(--text-secondary); }
+p { margin: 0 0 1.1em; color: var(--text-secondary); }
 
 a {
-  color: var(--accent);
+  color: var(--accent-dim);
   text-decoration: none;
-  transition: color 0.15s ease;
+  transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
 }
-a:hover { color: var(--text-primary); }
+a:hover { color: var(--olive); }
 
-/* Signature element: terminal-prompt section labels.
-   Encodes real content — these are literally the commands
-   her CV lists (cat, ls, grep) — not arbitrary decoration. */
 .term-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5em;
+  display: inline-block;
   font-family: var(--font-mono);
-  font-size: 0.85rem;
-  color: var(--accent);
-  background: var(--accent-soft);
-  border: 1px solid var(--accent-dim);
-  border-radius: var(--radius);
-  padding: 0.3em 0.8em;
-  margin-bottom: 1em;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--olive);
+  margin-bottom: 1.2rem;
 }
-.term-label::before { content: '$'; opacity: 0.6; }
 
 .container {
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding: 0 2rem;
 }
 
 .section {
-  padding: 4.5rem 0;
+  padding: clamp(4rem, 8vw, 7rem) 0;
   border-bottom: 1px solid var(--border);
 }
 
+.section--dark {
+  background: var(--dark);
+  border-color: var(--dark);
+  color: #f5f1e8;
+}
+.section--dark h1,
+.section--dark h2,
+.section--dark h3 { color: #f5f1e8; }
+.section--dark p { color: #c4c5ba; }
+.section--dark .term-label { color: #c6a879; }
+.section--dark a { color: #d8bd93; }
+.section--dark a:hover { color: #fffdf8; }
+
 .card {
+  height: 100%;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 1.75rem;
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  padding: 1.8rem;
+  transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
 }
 .card:hover {
-  border-color: var(--accent-dim);
+  border-color: var(--accent);
+  transform: translateY(-3px);
 }
+
+.section--dark .card {
+  background: var(--dark-surface);
+  border-color: #4a5048;
+}
+.section--dark .card:hover { border-color: #c6a879; }
 
 .tag {
   display: inline-block;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--text-secondary);
-  background: var(--surface-alt);
+  font-size: 0.68rem;
+  color: var(--olive);
+  background: var(--accent-soft);
   border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 0.2em 0.6em;
+  border-radius: 2px;
+  padding: 0.25em 0.65em;
   margin: 0 0.4em 0.4em 0;
+}
+.section--dark .tag {
+  color: #d8bd93;
+  border-color: #555b52;
+  background: rgba(216, 189, 147, 0.08);
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5em;
   font-family: var(--font-body);
   font-weight: 600;
-  font-size: 0.95rem;
-  padding: 0.7em 1.5em;
-  border-radius: var(--radius);
+  font-size: 0.9rem;
+  letter-spacing: 0.01em;
+  padding: 0.8em 1.35em;
+  border-radius: 2px;
   border: 1px solid var(--accent);
-  color: var(--accent);
+  color: var(--accent-dim);
   background: transparent;
   cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
+  transition: background 0.18s ease, color 0.18s ease;
 }
 .btn:hover {
   background: var(--accent);
-  color: var(--bg);
+  color: #fffdf8;
 }
 .btn--solid {
   background: var(--accent);
-  color: var(--bg);
+  color: #fffdf8;
 }
 .btn--solid:hover {
   background: var(--accent-dim);
   border-color: var(--accent-dim);
+  color: #fffdf8;
 }
 
 .grid {
   display: grid;
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
-.grid--2 { grid-template-columns: repeat(2, 1fr); }
-.grid--3 { grid-template-columns: repeat(3, 1fr); }
+.grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 @media (max-width: 768px) {
+  .container { padding: 0 1.25rem; }
   .grid--2, .grid--3 { grid-template-columns: 1fr; }
-  .section { padding: 3rem 0; }
+  .section { padding: 3.5rem 0; }
 }
 
-/* Respect reduced-motion preference */
 @media (prefers-reduced-motion: reduce) {
   html, body { scroll-behavior: auto; }
   * { transition: none !important; animation: none !important; }
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+  outline: 2px solid var(--olive);
+  outline-offset: 3px;
 }

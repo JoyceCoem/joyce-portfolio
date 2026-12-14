@@ -15,6 +15,7 @@ const routes: Routes = [
   { path: '', component: HomeComponent },
   { path: 'about', component: AboutComponent },
   { path: 'projects', component: ProjectsComponent },
+  { path: 'projects/ai-mental-health-companion', redirectTo: 'projects/pulseiq', pathMatch: 'full' },
   { path: 'projects/:slug', component: ProjectDetailComponent },
   { path: 'achievements', component: AchievementsComponent },
   { path: 'research', component: ResearchComponent },
