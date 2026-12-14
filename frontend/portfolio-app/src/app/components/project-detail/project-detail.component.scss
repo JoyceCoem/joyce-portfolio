@@ -32,11 +32,15 @@
   color: var(--olive);
   margin: 0;
 }
-.project-detail__section p { margin: 0; }
+.project-detail__section > p {
+  grid-column: 2;
+  margin: 0;
+}
 .project-detail__section p + p { margin-top: 1rem; }
 .project-detail__section .project-detail__tags { grid-column: 2; margin: -0.5rem 0 0; }
 
 @media (max-width: 600px) {
   .project-detail__section { grid-template-columns: 1fr; gap: 0.8rem; }
+  .project-detail__section > p { grid-column: 1; }
   .project-detail__section .project-detail__tags { grid-column: 1; }
 }

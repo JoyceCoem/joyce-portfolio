@@ -23,7 +23,9 @@
   justify-content: space-between;
   align-items: flex-start;
   gap: 1rem;
+  grid-column: 2;
 }
+.achievement > p { grid-column: 2; }
 .achievement__header h3 { margin: 0; }
 .achievement > p:not(.achievement__date) {
   margin: 0.75rem 0 0;
